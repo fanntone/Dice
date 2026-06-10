@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>DICE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 頂部 -->
+  <header class="topbar">
+    <button class="icon-btn close-btn">✕</button>
+    <div class="logo">
+      <span class="logo-dice">🎲🎲</span>
+      <span class="logo-text">DICE</span>
+    </div>
+    <button class="icon-btn help-btn">?</button>
+  </header>
+
+  <!-- 舞台 -->
+  <section class="stage">
+    <div class="stage-arc"></div>
+    <div class="stage-title">DICE</div>
+    <div class="spotlight left"></div>
+    <div class="spotlight right"></div>
+
+  </section>
+
+  <!-- 骰子覆蓋層:蓋住整個 app,開獎時才進場 -->
+  <div class="dice-area">
+    <div class="dice-shadow" id="diceShadow"></div>
+    <div class="dice-wrap" id="diceWrap">
+      <div class="dice-tilt">
+      <div class="dice" id="dice">
+        <div class="face face-1"><span class="pip"></span></div>
+        <div class="face face-2"><span class="pip"></span><span class="pip"></span></div>
+        <div class="face face-3"><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+        <div class="face face-4"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+        <div class="face face-5"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+        <div class="face face-6"><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span></div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="roll-status" id="rollStatus">開獎封盤中</div>
+
+  <!-- 帳務資訊列 -->
+  <section class="stats">
+    <div class="stat">
+      <span class="stat-label">💰 下注</span>
+      <span class="stat-value" id="statBet">0 / 0.00 USD</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label record">🏆 戰績</span>
+      <span class="stat-value"><b id="statWin">0</b> 勝 / <b id="statLose">0</b> 負</span>
+    </div>
+  </section>
+  <section class="stats summary">
+    <div class="stat wide">
+      <span class="stat-label">💧 總結</span>
+      <span class="balance-side">餘額 <span id="statBalance">100.00</span> USD</span>
+      <span class="stat-value big" id="statPayout">0.00 USD</span>
+    </div>
+  </section>
+
+  <!-- 玩法一 -->
+  <section class="play-card">
+    <div class="play-header">
+      <span>玩法一:猜出大小單雙</span>
+      <span class="odds">賠率:<span id="oddsModeOne">1.96</span></span>
+    </div>
+    <div class="options" id="modeOneOptions">
+      <button class="opt" data-bet="big"><b>大</b><small>4/5/6</small><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt" data-bet="small"><b>小</b><small>1/2/3</small><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt" data-bet="odd"><b>單</b><small>1/3/5</small><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt" data-bet="even"><b>雙</b><small>2/4/6</small><span class="count-badge"></span><span class="hit-badge">中</span></button>
+    </div>
+  </section>
+
+  <!-- 玩法二 -->
+  <section class="play-card">
+    <div class="play-header">
+      <span>玩法二:猜一個中獎號碼</span>
+      <span class="odds">賠率:6.95</span>
+    </div>
+    <div class="options num-options" id="modeTwoOptions">
+      <button class="opt num-opt" data-bet="1"><span class="mini-die d1"><i></i></span><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt num-opt" data-bet="2"><span class="mini-die d2"><i></i><i></i></span><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt num-opt" data-bet="3"><span class="mini-die d3"><i></i><i></i><i></i></span><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt num-opt" data-bet="4"><span class="mini-die d4"><i></i><i></i><i></i><i></i></span><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt num-opt" data-bet="5"><span class="mini-die d5"><i></i><i></i><i></i><i></i><i></i></span><span class="count-badge"></span><span class="hit-badge">中</span></button>
+      <button class="opt num-opt" data-bet="6"><span class="mini-die d6"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="count-badge"></span><span class="hit-badge">中</span></button>
+    </div>
+  </section>
+
+  <!-- 下注控制 -->
+  <section class="bet-controls">
+    <div class="bet-row">
+      <span class="bet-label">單注金額</span>
+      <div class="unit-group" id="unitGroup">
+        <button class="unit" data-unit="0.1">0.1</button>
+        <button class="unit active" data-unit="0.5">0.5</button>
+        <button class="unit" data-unit="1">1</button>
+        <button class="unit" data-unit="5">5</button>
+      </div>
+    </div>
+    <div class="bet-row">
+      <span class="bet-label">注數</span>
+      <div class="stepper">
+        <button id="countMinus">−</button>
+        <span id="countValue">1</span>
+        <button id="countPlus">+</button>
+      </div>
+      <span class="bet-total">合計 <b id="betTotal">0.00</b> USD</span>
+    </div>
+    <button class="confirm-btn" id="confirmBtn">🎲 確認投注</button>
+  </section>
+
+  <!-- 結果橫幅 -->
+  <div class="result-overlay" id="resultOverlay">
+    <div class="ribbon" id="resultRibbon">
+      <span id="resultText">恭喜中獎</span>
+    </div>
+    <div class="result-detail" id="resultDetail">
+      <div class="formula" id="resultFormula"></div>
+      <div class="payout" id="resultPayout"></div>
+    </div>
+  </div>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>
